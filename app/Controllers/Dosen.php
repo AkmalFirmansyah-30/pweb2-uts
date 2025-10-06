@@ -9,25 +9,29 @@ class Dosen extends BaseController
 
     public function __construct()
     {
-        $this->dosenModel = new dosenModel();
+        $this->dosenModel = new DosenModel();
     }
 
     public function index()
     {
         $data = [
-            'title'   => 'Daftar dosen',
+            'title' => 'Daftar Dosen',
             'dosen' => $this->dosenModel->findAll()
         ];
 
         return view('dosen/index', $data);
     }
 
-    public function detail($id)
+    public function detail($ktp_dosen)
     {
         $data = [
-            'title'   => 'Detail dosen',
-            'dosen' => $this->dosenModel->find($id)
+            'title' => 'Detail Dosen',
+            'dosen' => $this->dosenModel->find($ktp_dosen)
         ];
+
+        if (!$data['dosen']) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException('Data dosen tidak ditemukan.');
+        }
 
         return view('dosen/detail', $data);
     }
@@ -35,7 +39,7 @@ class Dosen extends BaseController
     public function tambah()
     {
         $data = [
-            'title' => 'Form Tambah dosen'
+            'title' => 'Form Tambah Dosen'
         ];
 
         return view('dosen/tambah', $data);
@@ -43,45 +47,53 @@ class Dosen extends BaseController
 
     public function simpan()
     {
-        $this->dosenModel->save([
-            'nama'   => $this->request->getVar('nama'),
-            'alamat' => $this->request->getVar('alamat'),
-            'telp'   => $this->request->getVar('telp')
-        ]);
+        $data = [
+            'ktp_dosen'       => $this->request->getVar('ktp_dosen'),
+            'nama_dosen'      => $this->request->getVar('nama_dosen'),
+            'alamat'          => $this->request->getVar('alamat'),
+            'email'           => $this->request->getVar('email'),
+            'no_telepon'      => $this->request->getVar('no_telepon'),
+            'bidang_mengajar' => $this->request->getVar('bidang_mengajar'),
+            'jadwal_tugas'    => $this->request->getVar('jadwal_tugas')
+        ];
 
-        session()->setFlashdata('pesan', 'dosen berhasil ditambahkan.');
+        $this->dosenModel->insert($data);
+
+        session()->setFlashdata('pesan', 'Data dosen berhasil ditambahkan.');
         return redirect()->to('/dosen');
     }
 
-    // === FORM EDIT ===
-    public function edit($id)
+    public function edit($ktp_dosen)
     {
         $data = [
-            'title'   => 'Form Ubah dosen',
-            'dosen' => $this->dosenModel->find($id)
+            'title' => 'Form Ubah Dosen',
+            'dosen' => $this->dosenModel->find($ktp_dosen)
         ];
 
         return view('dosen/edit', $data);
     }
 
-    // === UPDATE DATA ===
-    public function update($id)
+    public function update($ktp_dosen)
     {
-        $this->dosenModel->update($id, [
-            'nama'   => $this->request->getVar('nama'),
-            'alamat' => $this->request->getVar('alamat'),
-            'telp'   => $this->request->getVar('telp')
-        ]);
+        $data = [
+            'ktp_dosen'       => $ktp_dosen,
+            'nama_dosen'      => $this->request->getVar('nama_dosen'),
+            'alamat'          => $this->request->getVar('alamat'),
+            'email'           => $this->request->getVar('email'),
+            'no_telepon'      => $this->request->getVar('no_telepon'),
+            'bidang_mengajar' => $this->request->getVar('bidang_mengajar'),
+            'jadwal_tugas'    => $this->request->getVar('jadwal_tugas')
+        ];
+
+        $this->dosenModel->save($data);
 
         session()->setFlashdata('pesan', 'Data dosen berhasil diubah.');
         return redirect()->to('/dosen');
     }
 
-    // === HAPUS DATA ===
-    public function delete($id)
+    public function delete($ktp_dosen)
     {
-        $this->dosenModel->delete($id);
-
+        $this->dosenModel->delete($ktp_dosen);
         session()->setFlashdata('pesan', 'Data dosen berhasil dihapus.');
         return redirect()->to('/dosen');
     }

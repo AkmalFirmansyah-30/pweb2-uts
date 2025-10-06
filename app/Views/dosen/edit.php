@@ -2,13 +2,13 @@
 <?= $this->section('content'); ?>
 
 <div class="container mt-4">
-    <h3>Form Ubah Data dosen</h3>
+    <h3>Form Ubah Data Dosen</h3>
     <form action="/dosen/update/<?= $dosen['ktp_dosen']; ?>" method="post">
         <?= csrf_field(); ?>
 
         <div class="mb-3">
-            <label for="nama" class="form-label">Nama Dosen</label>
-            <input type="text" class="form-control" id="nama" name="nama"
+            <label for="nama_dosen" class="form-label">Nama Dosen</label>
+            <input type="text" class="form-control" id="nama_dosen" name="nama_dosen"
                    value="<?= old('nama_dosen', $dosen['nama_dosen']); ?>">
         </div>
 
@@ -34,7 +34,8 @@
             <input type="text" class="form-control" id="bidang_mengajar" name="bidang_mengajar"
                    value="<?= old('bidang_mengajar', $dosen['bidang_mengajar']); ?>">
         </div>
-                <div class="mb-3">
+
+        <div class="mb-3">
             <label for="jadwal_tugas" class="form-label">Jadwal Tugas</label>
             <input type="text" class="form-control" id="jadwal_tugas" name="jadwal_tugas"
                    value="<?= old('jadwal_tugas', $dosen['jadwal_tugas']); ?>">

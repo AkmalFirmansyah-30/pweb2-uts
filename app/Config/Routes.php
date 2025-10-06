@@ -8,10 +8,10 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Pages::index');
 
 // Dosen
-$routes->get('/dosen', 'dosen::index');
-$routes->get('/dosen/tambah', 'dosen::tambah');
-$routes->post('/dosen/simpan', 'dosen::simpan');
-$routes->get('/dosen/edit/(:num)', 'dosen::edit/$1');
-$routes->post('/dosen/update/(:num)', 'dosen::update/$1');
-$routes->get('/dosen/delete/(:num)', 'dosen::delete/$1');
-$routes->get('/dosen/(:num)', 'dosen::detail/$1');     // taruh terakhir
+$routes->get('/dosen', 'Dosen::index');
+$routes->get('/dosen/tambah', 'Dosen::tambah');
+$routes->post('/dosen/simpan', 'Dosen::simpan');
+$routes->get('/dosen/edit/(:num)', 'Dosen::edit/$1');
+$routes->post('/dosen/update/(:num)', 'Dosen::update/$1');
+$routes->get('/dosen/delete/(:num)', 'Dosen::delete/$1');
+$routes->get('/dosen/(:num)', 'Dosen::detail/$1');

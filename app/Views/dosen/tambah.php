@@ -6,40 +6,41 @@
         <div class="col-md-6">
             <h2>Form Tambah Data Dosen</h2>
             
-            <form action="/dosen/simpan" method="post" enctype="multipart/form-data">
+            <form action="/dosen/simpan" method="post">
                 <?= csrf_field(); ?>
 
-                <div class="form-group mb-3">
-                    <label for="nama_dosen">Nama Dosen</label>
-                    <input type="text" class="form-control <?= (session('errors.nama_dosen')) ? 'is-invalid' : ''; ?>" 
-                           id="nama_dosen" name="nama_dosen" value="<?= old('nama_dosen'); ?>">
-                    <div class="invalid-feedback">
-                        <?= session('errors.nama_dosen'); ?>
-                    </div>
+                <div class="mb-3">
+                    <label for="ktp_dosen" class="form-label">KTP Dosen</label>
+                    <input type="text" class="form-control" id="ktp_dosen" name="ktp_dosen" value="<?= old('ktp_dosen'); ?>">
                 </div>
 
-                <div class="form-group mb-3">
-                    <label for="alamat">Alamat</label>
+                <div class="mb-3">
+                    <label for="nama_dosen" class="form-label">Nama Dosen</label>
+                    <input type="text" class="form-control" id="nama_dosen" name="nama_dosen" value="<?= old('nama_dosen'); ?>">
+                </div>
+
+                <div class="mb-3">
+                    <label for="alamat" class="form-label">Alamat</label>
                     <input type="text" class="form-control" id="alamat" name="alamat" value="<?= old('alamat'); ?>">
                 </div>
 
-                <div class="form-group mb-3">
-                    <label for="email">Email</label>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
                     <input type="text" class="form-control" id="email" name="email" value="<?= old('email'); ?>">
                 </div>
 
-                <div class="form-group mb-3">
-                    <label for="no_telepon">No. Telepon</label>
+                <div class="mb-3">
+                    <label for="no_telepon" class="form-label">No. Telepon</label>
                     <input type="number" class="form-control" id="no_telepon" name="no_telepon" value="<?= old('no_telepon'); ?>">
                 </div>
 
-                <div class="form-group mb-3">
-                    <label for="bidang_mengajar">Bidang Mengajar</label>
+                <div class="mb-3">
+                    <label for="bidang_mengajar" class="form-label">Bidang Mengajar</label>
                     <input type="text" class="form-control" id="bidang_mengajar" name="bidang_mengajar" value="<?= old('bidang_mengajar'); ?>">
                 </div>
                 
-                <div class="form-group mb-3">
-                    <label for="jadwal_tugas">Jadwal Tugas</label>
+                <div class="mb-3">
+                    <label for="jadwal_tugas" class="form-label">Jadwal Tugas</label>
                     <input type="text" class="form-control" id="jadwal_tugas" name="jadwal_tugas" value="<?= old('jadwal_tugas'); ?>">
                 </div>
 
